@@ -49,8 +49,8 @@ st.markdown(
         #MainMenu, header, footer {visibility: hidden;}
 
         .block-container {
-            padding-top: 2.5rem;
-            padding-bottom: 2rem;
+            padding-top: 0.4rem;
+            padding-bottom: 0.2rem;
             max-width: 560px;
         }
 
@@ -86,7 +86,7 @@ st.markdown(
             background: #0D131D;
         }
 
-        .brand { text-align: center; margin-bottom: 6px; }
+        .brand { text-align: center; margin-bottom: 0px; }
         .brand-title {
             color: #F5F7FA;
             font-size: 17px;
@@ -104,7 +104,7 @@ st.markdown(
             text-align: center;
             color: #8B95A5;
             font-size: 13px;
-            margin: 18px 0 26px 0;
+            margin: 4px 0 8px 0;
         }
 
         .welcome-title {
@@ -112,21 +112,21 @@ st.markdown(
             color: #F5F7FA;
             font-size: 16px;
             font-weight: 700;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
         }
         .welcome-sub {
             text-align: center;
             color: #8B95A5;
             font-size: 12.5px;
-            line-height: 1.5;
-            margin-bottom: 22px;
+            line-height: 1.4;
+            margin-bottom: 4px;
         }
 
         .field-label {
             color: #F5F7FA;
-            font-size: 12.5px;
-            margin-bottom: 6px;
-            margin-top: 14px;
+            font-size: 12px;
+            margin-bottom: 2px;
+            margin-top: 3px;
         }
 
         div[data-testid="stTextInput"] input {
@@ -136,7 +136,7 @@ st.markdown(
             color: #F5F7FA !important;
             font-family: 'JetBrains Mono', monospace !important;
             font-size: 13px !important;
-            padding: 10px 12px !important;
+            padding: 5px 10px !important;
         }
         div[data-testid="stTextInput"] input::placeholder { color: #8B95A5 !important; }
         div[data-testid="stTextInput"] input:focus {
@@ -149,7 +149,7 @@ st.markdown(
             color: #8B95A5 !important;
             font-size: 12px !important;
         }
-        div[data-testid="stCheckbox"] { margin-top: 16px; }
+        div[data-testid="stCheckbox"] { margin-top: 2px; }
 
         div[data-testid="stFormSubmitButton"] button {
             width: 120%;
@@ -161,7 +161,8 @@ st.markdown(
             font-size: 13px !important;
             font-weight: 600;
             letter-spacing: 1px;
-            padding: 10px 0 !important;
+            padding: 6px 0 !important;
+            margin-top: 4px !important;
             transition: all 0.15s ease-in-out;
         }
         div[data-testid="stFormSubmitButton"] button:hover {
@@ -175,7 +176,7 @@ st.markdown(
             text-align: center;
             color: #8B95A5;
             font-size: 11px;
-            margin: 22px 0 10px 0;
+            margin: 6px 0 2px 0;
         }
         .divider-row::before, .divider-row::after {
             content: "";
@@ -188,7 +189,7 @@ st.markdown(
             text-align: center;
             color: #8B95A5;
             font-size: 12.5px;
-            margin-top: 4px;
+            margin-top: 0px;
         }
 
         /* ---- botão "link" (Criar conta / Entrar / Esqueci minha senha) ---- */
@@ -208,11 +209,17 @@ st.markdown(
         }
         div[data-testid="stButton"] button p { margin: 0; }
 
+        div[data-testid="stCaptionContainer"] {
+            margin-top: -6px !important;
+            margin-bottom: -6px !important;
+            line-height: 1.3 !important;
+        }
+
         .footer-note {
             text-align: center;
             color: #8B95A5;
             font-size: 11px;
-            margin-top: 30px;
+            margin-top: 4px;
         }
     </style>
     """,
