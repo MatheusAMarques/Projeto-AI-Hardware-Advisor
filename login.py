@@ -1,4 +1,5 @@
 import streamlit as st
+import re
 
 st.set_page_config(
     page_title="AI Hardware Advisor",
@@ -6,6 +7,22 @@ st.set_page_config(
     layout="centered",
     initial_sidebar_state="collapsed",
 )
+
+# ----------------------------------------------------------------------------
+# VALIDAÇÕES
+# ----------------------------------------------------------------------------
+def validar_email(email):
+    # r define o REGEX -> se torna uma raw string
+    padrao = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+    return re.match(padrao, email) is not None
+
+
+def validar_senha(senha):
+    # A senha deve ter pelo menos 8 caracteres, incluindo letras maiúsculas,
+    # minúsculas, números e caracteres especiais
+    padrao = r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$'
+    return re.match(padrao, senha) is not None
+
 
 # ----------------------------------------------------------------------------
 # ESTADO DE NAVEGAÇÃO
@@ -241,13 +258,14 @@ def render_login():
 
                 submitted = st.form_submit_button("ENTRAR  →")
 
-            # Validação do formulário
-
+                # Validação do formulário
                 if submitted:
-                    if email and senha:
-                        st.success("Login enviado!")
-                    else:
+                    if not (email and senha):
                         st.error("Preencha e-mail e senha.")
+                    elif not validar_email(email):
+                        st.error("Digite um e-mail válido.")
+                    else:
+                        st.success("Login enviado!")
 
             if st.button("Esqueci minha senha", key="forgot_password"):
                 st.info("")
@@ -287,6 +305,8 @@ def render_signup():
 
                 st.markdown('<div class="field-label">Senha</div>', unsafe_allow_html=True)
                 senha = st.text_input("Senha", type="password", placeholder="••••••••••••", label_visibility="collapsed")
+                if senha and not validar_senha(senha):
+                    st.caption("⚠️ Mínimo 8 caracteres, com maiúscula, minúscula, número e símbolo (@$!%*?&).")
 
                 st.markdown('<div class="field-label">Confirmar senha</div>', unsafe_allow_html=True)
                 confirmar_senha = st.text_input("Confirmar senha", type="password", placeholder="••••••••••••", label_visibility="collapsed")
@@ -298,12 +318,16 @@ def render_signup():
                 if submitted:
                     if not (nome and email and senha and confirmar_senha):
                         st.error("Preencha todos os campos.")
+                    elif not validar_email(email):
+                        st.error("Digite um e-mail válido.")
+                    elif not validar_senha(senha):
+                        st.error("A senha deve ter 8+ caracteres, com maiúscula, minúscula, número e caractere especial.")
                     elif senha != confirmar_senha:
                         st.error("As senhas não coincidem.")
                     elif not aceite:
                         st.error("Você precisa aceitar os termos para continuar.")
                     else:
-                        st.success("Conta criada! (ligue isso à sua lógica de cadastro)")
+                        st.success("Conta criada!")
 
             st.markdown('<div class="divider-row"><span>ou</span></div>', unsafe_allow_html=True)
 
