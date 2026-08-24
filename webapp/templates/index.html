@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Monitor de Hardware</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="grid-bg"></div>
+
+  <section id="hero" class="hero">
+    <span class="hero__eyebrow">PAINEL // TELEMETRIA LOCAL</span>
+    <h1 class="hero__title">MONITOR DE HARDWARE</h1>
+    <button class="btn-testar" id="btn-testar" type="button">Teste seu hardware</button>
+  </section>
+
+  <div id="dashboard" class="dashboard is-hidden">
+
+  <header class="topbar">
+    <div class="topbar__title">
+      <span class="topbar__eyebrow">PAINEL // TELEMETRIA LOCAL</span>
+      <h1>MONITOR DE HARDWARE</h1>
+    </div>
+    <div class="topbar__status">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">CONECTANDO</span>
+      <span class="topbar__clock" id="clock">--:--:--</span>
+    </div>
+  </header>
+
+  <main class="panel-grid">
+
+    <!-- CPU -->
+    <section class="instrument" data-metric="cpu">
+      <div class="instrument__head">
+        <span class="instrument__index">01</span>
+        <span class="instrument__label">CPU</span>
+      </div>
+      <div class="instrument__dial">
+        <svg viewBox="0 0 140 140" class="gauge" data-gauge="cpu">
+          <circle class="gauge__track" cx="70" cy="70" r="58"></circle>
+          <circle class="gauge__value" cx="70" cy="70" r="58"></circle>
+          <g class="gauge__ticks" data-ticks></g>
+        </svg>
+        <div class="gauge__readout">
+          <span class="gauge__number" data-field="cpu.uso">--</span>
+          <span class="gauge__unit">%</span>
+        </div>
+      </div>
+      <dl class="instrument__specs">
+        <div><dt>Modelo</dt><dd data-field="cpu.modelo">--</dd></div>
+        <div><dt>Freq.</dt><dd><span data-field="cpu.frequencia">--</span> GHz</dd></div>
+        <div><dt>Núcleos</dt><dd data-field="cpu.nucleos">--</dd></div>
+        <div><dt>Threads</dt><dd data-field="cpu.threads">--</dd></div>
+      </dl>
+    </section>
+
+    <!-- RAM -->
+    <section class="instrument" data-metric="ram">
+      <div class="instrument__head">
+        <span class="instrument__index">02</span>
+        <span class="instrument__label">MEMÓRIA RAM</span>
+      </div>
+      <div class="instrument__dial">
+        <svg viewBox="0 0 140 140" class="gauge" data-gauge="ram">
+          <circle class="gauge__track" cx="70" cy="70" r="58"></circle>
+          <circle class="gauge__value" cx="70" cy="70" r="58"></circle>
+          <g class="gauge__ticks" data-ticks></g>
+        </svg>
+        <div class="gauge__readout">
+          <span class="gauge__number" data-field="ram.uso">--</span>
+          <span class="gauge__unit">%</span>
+        </div>
+      </div>
+      <dl class="instrument__specs">
+        <div><dt>Usada</dt><dd><span data-field="ram.usada">--</span> GB</dd></div>
+        <div><dt>Disponível</dt><dd><span data-field="ram.disponivel">--</span> GB</dd></div>
+        <div><dt>Total</dt><dd><span data-field="ram.total">--</span> GB</dd></div>
+      </dl>
+    </section>
+
+    <!-- DISCO -->
+    <section class="instrument" data-metric="disco">
+      <div class="instrument__head">
+        <span class="instrument__index">03</span>
+        <span class="instrument__label">ARMAZENAMENTO</span>
+      </div>
+      <div class="instrument__dial">
+        <svg viewBox="0 0 140 140" class="gauge" data-gauge="disco">
+          <circle class="gauge__track" cx="70" cy="70" r="58"></circle>
+          <circle class="gauge__value" cx="70" cy="70" r="58"></circle>
+          <g class="gauge__ticks" data-ticks></g>
+        </svg>
+        <div class="gauge__readout">
+          <span class="gauge__number" data-field="disco.uso">--</span>
+          <span class="gauge__unit">%</span>
+        </div>
+      </div>
+      <dl class="instrument__specs">
+        <div><dt>Usado</dt><dd><span data-field="disco.usado">--</span> GB</dd></div>
+        <div><dt>Livre</dt><dd><span data-field="disco.livre">--</span> GB</dd></div>
+        <div><dt>Total</dt><dd><span data-field="disco.total">--</span> GB</dd></div>
+      </dl>
+    </section>
+
+    <!-- GPU -->
+    <section class="instrument instrument--flat" data-metric="gpu">
+      <div class="instrument__head">
+        <span class="instrument__index">04</span>
+        <span class="instrument__label">GPU</span>
+      </div>
+      <dl class="instrument__specs instrument__specs--flat">
+        <div><dt>Modelo</dt><dd data-field="gpu.modelo">--</dd></div>
+        <div><dt>Utilização</dt><dd data-field="gpu.uso" data-fallback="N/D">--</dd></div>
+      </dl>
+    </section>
+
+    <!-- TEMPERATURAS -->
+    <section class="instrument instrument--flat" data-metric="temperatura">
+      <div class="instrument__head">
+        <span class="instrument__index">05</span>
+        <span class="instrument__label">TEMPERATURAS</span>
+      </div>
+      <dl class="instrument__specs instrument__specs--flat">
+        <div><dt>CPU</dt><dd data-field="temperatura.cpu" data-fallback="N/D">--</dd></div>
+        <div><dt>GPU</dt><dd data-field="temperatura.gpu" data-fallback="N/D">--</dd></div>
+        <div><dt>SSD</dt><dd data-field="temperatura.ssd" data-fallback="N/D">--</dd></div>
+      </dl>
+    </section>
+
+  </main>
+
+  <footer class="footbar">
+    <span>ATUALIZA A CADA 1s</span>
+    <span id="last-update">ÚLTIMA LEITURA: --:--:--</span>
+  </footer>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
