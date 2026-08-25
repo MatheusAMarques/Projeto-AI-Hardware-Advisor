@@ -1,9 +1,32 @@
 import psutil
 import platform
-
+import winreg  # Biblioteca nativa do Windows
 
 def gb(valor):
     return valor / (1024 ** 3)
+
+def obter_nome_cpu_amigavel():
+    nome_bruto = ""
+    
+    # 1. Puxa o nome real do processador direto do Windows
+    if platform.system() == "Windows":
+        try:
+            chave = winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0")
+            nome_bruto, _ = winreg.QueryValueEx(chave, "ProcessorNameString")
+            winreg.CloseKey(chave)
+        except Exception:
+            nome_bruto = platform.processor()
+    else:
+        nome_bruto = platform.processor()
+
+    # 2. Filtra os termos técnicos para deixar o nome limpo
+    # Exemplo de entrada: "13th Gen Intel(R) Core(TM) i7-13700K @ 3.40GHz"
+    nome_limpo = nome_bruto.replace("(R)", "").replace("(TM)", "")
+    nome_limpo = nome_limpo.split("@")[0]  # Remove a parte da frequência final
+    nome_limpo = nome_limpo.replace("CPU", "").replace("Processor", "").strip()
+    
+    # Resultado final: "13th Gen Intel Core i7-13700K" ou "AMD Ryzen 7 5800X"
+    return nome_limpo
 
 
 def obter_cpu():
@@ -18,7 +41,7 @@ def obter_cpu():
         frequencia_ghz = 0
 
     return {
-        "modelo": platform.processor(),
+        "modelo": obter_nome_cpu_amigavel(),
         "uso": uso,
         "frequencia": frequencia_ghz,
         "nucleos": psutil.cpu_count(logical=False),
