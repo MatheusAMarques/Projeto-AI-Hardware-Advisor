@@ -5,7 +5,7 @@ import winreg  # Biblioteca nativa do Windows
 def gb(valor):
     return valor / (1024 ** 3)
 
-# implemento de nome amigavel
+# implemento de nome amigavel--
 def obter_nome_cpu_amigavel():
     nome_bruto = ""
     
