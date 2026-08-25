@@ -1,6 +1,8 @@
 import psutil
 import platform
 import winreg  # Biblioteca nativa do Windows
+import wmi
+import pythoncom
 
 def gb(valor):
     return valor / (1024 ** 3)
@@ -78,13 +80,29 @@ def obter_disco():
 
 
 def obter_gpu():
+    modelo = "Desconhecida"
+    uso = None
 
-    # Nesta primeira versão vamos deixar
-    # a GPU para implementar separadamente.
+    pythoncom.CoInitialize()
+    try:
+        w = wmi.WMI()
+        gpus = w.Win32_VideoController()
+        if gpus:
+            modelo = gpus[0].Name
+    except Exception:
+        pass
+
+    try:
+        w2 = wmi.WMI(namespace="root\\CIMV2")
+        engines = w2.Win32_PerfFormattedData_GPUPerformanceCounters_GPUEngine()
+        total = sum(int(e.UtilizationPercentage) for e in engines)
+        uso = min(total, 100)
+    except Exception:
+        uso = None
 
     return {
-        "modelo": "Intel Iris Xe / GPU",
-        "uso": None,
+        "modelo": modelo,
+        "uso": uso,
         "temperatura": None
     }
 
@@ -110,3 +128,4 @@ def obter_hardware():
         "gpu": obter_gpu(),
         "temperatura": obter_temperaturas()
     }
+
